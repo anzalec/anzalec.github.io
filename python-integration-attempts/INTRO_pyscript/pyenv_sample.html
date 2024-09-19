@@ -1,0 +1,55 @@
+
+<html>
+    <head>
+        <title>Educative PyScript Answers</title>
+  
+        <link rel="stylesheet" href="https://pyscript.net/alpha/pyscript.css" />
+        <script defer src="https://pyscript.net/alpha/pyscript.js"></script>
+
+        <py-env>
+            - matplotlib
+            - numpy
+        </py-env>
+    </head>
+    <body>
+        <h1> Plotting a graph </h1>
+        <div id="lineplot"> </div> 
+	
+        <py-script>  
+            import matplotlib.pyplot as plt
+            import numpy as np
+            
+            # simulate EMG signal
+            burst1 = np.random.uniform(-1, 1, size=1000) + 0.08
+            burst2 = np.random.uniform(-1, 1, size=1000) + 0.08
+            quiet = np.random.uniform(-0.05, 0.05, size=500) + 0.08
+            emg = np.concatenate([quiet, burst1, quiet, burst2, quiet])
+            time = np.array([i/1000 for i in range(0, len(emg), 1)]) # sampling rate 1000 Hz
+      
+            # plot EMG signal
+            fig = plt.figure()
+            plt.plot(time, emg)
+            plt.xlabel('Time (sec)')
+            plt.ylabel('EMG (a.u.)')
+            plt.show()
+            
+            
+            
+            
+            fig, ax = plt.subplots()
+            
+            year_2 = [2016, 2017, 2018, 2019, 2020, 2021]
+            population_2 = [43, 43, 44, 44, 45, 45]
+            
+            plt.plot(year_2, population_2)
+            
+    
+            pyscript.write('lineplot',fig)
+
+            print('Python script in pyscript end here ')
+                
+        </py-script>
+    </body>
+</html>
+
+
