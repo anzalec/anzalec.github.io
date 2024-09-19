@@ -1,1 +1,2 @@
-# Web_App
+# SmartStride: ITW Rehabilitation Web Application
+This web app is part of a senior design project and is meant to present analyzed EMG and motion sensor data to clinicians through a web application interface, allowing them to view and interact with the information for patient assessment and monitoring. This web app includes portals for the patient and clinician.
