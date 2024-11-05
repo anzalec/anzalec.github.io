@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinician Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_clinicianDash.css">
+</head>
+<body>
+    <nav class="navbar" id="sticky-header">
+        <a href="index.html" class="logo">SmartStride</a>
+        <div class="nav-links">
+            <a href="about.html">About</a>
+            <a href="software.html">Software</a>
+            <a href="device-guide.html">Help</a>
+            <a href="index.html">Home</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Clinician Dashboard</h1>
+        
+        <h2>List of Patients</h2>
+        <table class="patient-table">
+            <thead>
+                <tr>
+                    <th>Last Name</th>
+                    <th>First Name</th>
+                    <th>ID Number</th>
+                    <th>Last Update</th>
+                    <th>Dashboard</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Doe</td>
+                    <td>John</td>
+                    <td>12345</td>
+                    <td>2024-04-10 10:00 AM</td>
+                    <td>
+                        <a href="patient-dashboard.html" class="button">View</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Smith</td>
+                    <td>Jane</td>
+                    <td>12346</td>
+                    <td>2024-04-10 10:23 AM</td>
+                    <td>
+                        <a href="patient-dashboard.html" class="button">View</a>
+                    </td>
+                </tr>
+                <!-- Additional rows for more patients -->
+            </tbody>
+        </table>
+        
+        <h2>Device Status</h2>
+        <p class="device-status">
+            No patients' devices are offline.
+        </p>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 SmartStride. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const header = document.getElementById('sticky-header');
+        let scrolled = false;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20 && !scrolled) {
+                header.classList.add('scrolled');
+                scrolled = true;
+            } else if (window.scrollY <= 20 && scrolled) {
+                header.classList.remove('scrolled');
+                scrolled = false;
+            }
+        });
+    </script>
+</body>
+</html>
