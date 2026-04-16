@@ -66,8 +66,21 @@
         });
 
         document.addEventListener('DOMContentLoaded', async function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const previewMode = urlParams.get('preview') === 'true';
+
+            if (previewMode && !sessionStorage.getItem('userData')) {
+                sessionStorage.setItem('userData', JSON.stringify({
+                    username: 'demo_clinician',
+                    first_name: 'Demo',
+                    last_name: 'Clinician',
+                    user_type: 'clinician',
+                    patients_list: []
+                }));
+            }
+
             const userData = JSON.parse(sessionStorage.getItem('userData'));
-            
+
             if (!userData) {
                 window.location.href = 'clinician_login.html';
                 return;

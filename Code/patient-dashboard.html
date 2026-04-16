@@ -161,15 +161,28 @@
 
         // Load and display patient data
         // Inside the DOMContentLoaded event listener
-        document.addEventListener('DOMContentLoaded', async function() {    
+        document.addEventListener('DOMContentLoaded', async function() {
             try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const previewMode = urlParams.get('preview') === 'true';
+
+                if (previewMode && !sessionStorage.getItem('userData')) {
+                    sessionStorage.setItem('userData', JSON.stringify({
+                        username: 'demo_patient',
+                        first_name: 'Demo',
+                        last_name: 'Patient',
+                        doctor: null,
+                        user_type: 'patient'
+                    }));
+                }
+
                 const userData = JSON.parse(sessionStorage.getItem('userData'));
                 const selectedPatient = sessionStorage.getItem('selectedPatient');
                 console.log('Initial load - userData:', userData);
                 console.log('Initial load - selectedPatient:', selectedPatient);
 
                 const backButton = document.getElementById('backToClinicianBtn');
-                
+
                 if (!userData) {
                     window.location.href = 'patient-login.html';
                     return;
